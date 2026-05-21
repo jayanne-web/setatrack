@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Equipment</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+ <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>AssetTrack</h2>
+
+    <ul>
+      <li>
+        <a href="Dashboard.html">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="equipment.html">
+          <i class="fa-solid fa-computer"></i>
+          <span>Equipment</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="reservation.html">
+          <i class="fa-solid fa-calendar-check"></i>
+          <span>Reservations</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="user.html">
+          <i class="fa-solid fa-users"></i>
+          <span>Users</span>
+        </a>
+      </li>
+      <li>
+        <a href="index.html">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+<div class="main">
+    <h1>Equipment List</h1>
+
+    <table>
+        <tr><th>Name</th><th>Status</th></tr>
+        <tr><td>Laptop</td><td>Available</td></tr>
+        <tr><td>Projector</td><td>In Use</td></tr>
+        <tr><td>Camera</td><td>Available</td></tr>
+        <tr><td>hdmi</td><td>Available</td></tr>
+        <tr><td>computer Mouse</td><td>Available</td>
+        <tr><td>keyboard</td><td>Available</td></tr>
+    </table>
+</div>
+<script>
+function logout() {
+    // Clear saved login data
+    localStorage.removeItem("loggedInUser");
+
+    // Redirect to login page
+    window.location.href = "login.html";
+}
+</script>
+</body>
+</html>

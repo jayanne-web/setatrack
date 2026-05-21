@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reservations</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+ <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>AssetTrack</h2>
+
+    <ul>
+      <li>
+        <a href="Dashboard.html">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="equipment.html">
+          <i class="fa-solid fa-computer"></i>
+          <span>Equipment</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="reservation.html">
+          <i class="fa-solid fa-calendar-check"></i>
+          <span>Reservations</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="user.html">
+          <i class="fa-solid fa-users"></i>
+          <span>Users</span>
+        </a>
+      </li>
+      <li>
+        <a href="index.html">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+<div class="reservation-section">
+
+    <h2>Reservation Records</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Equipment</th>
+                <th>Date</th>
+                <th>Purpose</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="reservationTable">
+        </tbody>
+    </table>
+
+</div>
+</div>
+<script>
+
+function loadReservations(){
+
+    let reservations =
+        JSON.parse(localStorage.getItem("reservations")) || [];
+
+    const table =
+        document.getElementById("reservationTable");
+
+    table.innerHTML = "";
+
+    reservations.forEach((reservation, index) => {
+
+        table.innerHTML += `
+            <tr>
+                <td>${reservation.fullName}</td>
+                <td>${reservation.email}</td>
+                <td>${reservation.equipment}</td>
+                <td>${reservation.date}</td>
+                <td>${reservation.purpose}</td>
+
+                <td>
+                    <button class="delete-btn"
+                        onclick="deleteReservation(${index})">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+function deleteReservation(index){
+
+    let reservations =
+        JSON.parse(localStorage.getItem("reservations")) || [];
+
+    reservations.splice(index, 1);
+
+    localStorage.setItem(
+        "reservations",
+        JSON.stringify(reservations)
+    );
+
+    loadReservations();
+}
+
+loadReservations();
+
+</script>
+
+</body>
+</html>

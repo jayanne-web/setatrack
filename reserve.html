@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo">AssetTrack</div>
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-icon" aria-label="Open menu">&#9776;</label>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="catalog.html">Equipment</a></li>
+        <li><a href="reserve.html">Reservations</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- RESERVATION SECTION -->
+  <section class="reservation" id="reservation">
+    <h2>Reserve Equipment</h2>
+
+    <form id="reservationForm">
+      <input id="fullName" type="text" placeholder="Full Name" required>
+      <input id="email" type="email" placeholder="Email Address" required>
+
+      <select id="equipment" required>
+        <option value="">Select Equipment</option>
+        <option>Laptop</option>
+        <option>Projector</option>
+        <option>Camera</option>
+        <option>Computer Mouse</option>
+        <option>HDMI</option>
+      </select>
+
+      <input id="date" type="date" required>
+
+      <textarea id="purpose" placeholder="Purpose of Borrowing"></textarea>
+
+      <button type="submit">Submit Reservation</button>
+    </form>
+  </section>
+
+  <p>Reserved Item: <span id="item"></span></p>
+
+  <script>
+    document.getElementById("reservationForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const reservation = {
+        fullName: document.getElementById("fullName").value,
+        email: document.getElementById("email").value,
+        equipment: document.getElementById("equipment").value,
+        date: document.getElementById("date").value,
+        purpose: document.getElementById("purpose").value
+      };
+
+      let reservations = JSON.parse(localStorage.getItem("reservations")) || [];
+      reservations.push(reservation);
+      localStorage.setItem("reservations", JSON.stringify(reservations));
+
+      alert("Reservation Submitted!");
+      document.getElementById("reservationForm").reset();
+    });
+
+    document.getElementById("item").textContent = localStorage.getItem("reservedItem") || "";
+  </script>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Asset Track Campus Equipment</p>
+  </footer>
+</body>
+</html>

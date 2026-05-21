@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Users</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+ <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>AssetTrack</h2>
+
+    <ul>
+      <li>
+        <a href="Dashboard.html">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="equipment.html">
+          <i class="fa-solid fa-computer"></i>
+          <span>Equipment</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="reservation.html">
+          <i class="fa-solid fa-calendar-check"></i>
+          <span>Reservations</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="user.html">
+          <i class="fa-solid fa-users"></i>
+          <span>Users</span>
+        </a>
+      </li>
+      <li>
+        <a href="index.html">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+<div class="main">
+    <h1>Users</h1>
+
+    <!-- ADD USER FORM -->
+    <input type="text" id="username" placeholder="Enter Name">
+    <select id="role">
+        <option value="Student">Student</option>
+        <option value="Admin">Admin</option>
+    </select>
+    <button onclick="addUser()">Add User</button>
+
+    <!-- USER TABLE -->
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="userTable"></tbody>
+    </table>
+</div>
+
+<script>
+function loadUsers() {
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    let table = document.getElementById("userTable");
+    table.innerHTML = "";
+
+    users.forEach((user, index) => {
+        table.innerHTML += `
+        <tr>
+            <td>${user.name}</td>
+            <td>${user.role}</td>
+            <td>
+                <button onclick="deleteUser(${index})">Delete</button>
+            </td>
+        </tr>
+        `;
+    });
+}
+
+function addUser() {
+    let name = document.getElementById("username").value;
+    let role = document.getElementById("role").value;
+
+    if(name === "") {
+        alert("Enter a name!");
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    users.push({
+        name: name,
+        role: role
+    });
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    document.getElementById("username").value = "";
+
+    loadUsers();
+}
+
+function deleteUser(index) {
+    let users = JSON.parse(localStorage.getItem("users"));
+    users.splice(index, 1);
+    localStorage.setItem("users", JSON.stringify(users));
+    loadUsers();
+}
+
+loadUsers();
+</script>
+<script>
+function logout() {
+    // Clear saved login data
+    localStorage.removeItem("loggedInUser");
+
+    // Redirect to login page
+    window.location.href = "login.html";
+}
+</script>
+</body>
+</html>

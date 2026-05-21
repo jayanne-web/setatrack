@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AssetTrack</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">AssetTrack</div>
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-icon" aria-label="Open menu">&#9776;</label>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="catalog.html">Equipment</a></li>
+        <li><a href="reserve.html">Reservations</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Campus Equipment Reservation System</h1>
+      <p>
+        AssetTrack helps students and faculty reserve school equipment
+        quickly and efficiently.
+      </p>
+      <a href="reserve.html" class="btn">Book Now</a>
+    </div>
+  </section>
+
+  <!-- EQUIPMENT SECTION -->
+  <section class="catalog" id="catalog">
+    <h2>Available Equipment</h2>
+
+    <div class="equipment-container">
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" alt="Laptop">
+        <h3>Laptop</h3>
+        <p>High-performance laptops for presentations and research.</p>
+<a href="reserve.html" class="btn">Reserve</a>
+
+
+      </div>
+
+      <div class="card">
+        <img src="https://www.telegraph.co.uk/content/dam/recommended/2025/09/24/TELEMMGLPICT000441510028_17587125817880_trans_NvBQzQNjv4BqqVzuuqpFlyLIwiB6NTmJwfSVWeZ_vEN7c6bHu2jJnT8.jpeg?imwidth=640">
+        <h3>Projector</h3>
+        <p>HD projectors available for classroom discussions.</p>
+          <a href="reserve.html" class="btn">Reserve</a>
+      </div>
+
+      <div class="card">
+        <img src="https://cdn.thewirecutter.com/wp-content/media/2025/12/BEST-MIRRORLESS-CAMERAS-CANONR7-2048PX-037.jpg?width=2048&quality=60&crop=2048:1365&auto=webp" alt="Camera">
+        <h3>Camera</h3>
+        <p>Professional cameras for media and documentation use.</p>
+<a href="reserve.html" class="btn">Reserve</a>
+      </div>
+
+      <div class="card">
+        <img src="https://ke.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/64/7414603/1.jpg?5585">
+        <h3>HDMI</h3>
+        <p>Transmit high-quality video and audio signals from one device to another.</p>
+  <a href="reserve.html" class="btn">Reserve</a>
+      </div>
+
+      <div class="card">
+        <img src="https://static1.pocketlintimages.com/wordpress/wp-content/uploads/wm/2023/01/asus-rog-azoth-review-00000.JPG">
+        <h3>keyboard</h3>
+        <p>Enter commands in software or programming environments.</p>
+<a href="reserve.html" class="btn">Reserve</a>
+      </div>
+
+      <div class="card">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.DJlM1VKxbzeqd4URCvKtJAHaE6?rs=1&pid=ImgDetMain&o=7&rm=3">
+        <h3> Computer Mouse</h3>
+        <p>Move the cursor (pointer) on the screen</p>
+     <a href="reserve.html" class="btn">Reserve</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RESERVATION SECTION -->
+  <section class="reservation" id="reservation">
+    <h2>Reserve Equipment</h2>
+
+    <form>
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email Address" required>
+
+      <select required>
+        <option value="">Select Equipment</option>
+        <option>Laptop</option>
+        <option>Projector</option>
+        <option>Camera</option>
+      </select>
+
+      <input type="date" required>
+
+      <textarea placeholder="Purpose of Borrowing"></textarea>
+
+      <button type="submit">Submit Reservation</button>
+    </form>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="about" id="about">
+    <h2>About AssetTrack</h2>
+
+    <p>
+      AssetTrack is a web-based campus equipment reservation system
+      designed to automate the borrowing process of school equipment.
+      It provides real-time tracking, reservation management, and
+      improved accountability for students, faculty, and administrators.
+
+      To help schools and universities manage their resources efficiently 
+      and responsibly.The school can easily monitor where each item is,
+      who is using it, and its current condition. This reduces the risk of loss,
+      theft, or misuse and ensures that equipment is properly maintained 
+      and available when needed. Asset tracking also helps administrators 
+      plan budgets better by identifying which items need repair or replacement.
+      Overall, it improves organization, accountability, and the effective
+      use of school resources.
+ </p>
+
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+
+    <p>Email: assettrack@email.com</p>
+    <p>Phone: +63 912 345 6789</p>
+    <p>Location: School IT Department</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Asset Track Campus Equipment</p>
+  </footer>
+
+</body>
+</html>
